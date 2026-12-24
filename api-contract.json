@@ -1,0 +1,63 @@
+{
+  "server": "https://api.unlimitedmessaging.app",
+  "operations": [
+    {
+      "method": "get",
+      "path": "/message",
+      "query": [
+        "channel=WHATSAPP",
+        "direction=IN",
+        "isGroup",
+        "after",
+        "sort=asc",
+        "limit"
+      ],
+      "response": [
+        "data[].id",
+        "data[].content",
+        "data[].senderName",
+        "data[].sentAt"
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/message",
+      "body": [
+        "replyToMessageId",
+        "text"
+      ],
+      "response": [
+        "id"
+      ]
+    },
+    {
+      "method": "post",
+      "path": "/webhooks",
+      "body": [
+        "url",
+        "eventTypes[]=message.received",
+        "channels[]=WHATSAPP",
+        "description"
+      ],
+      "response": [
+        "id",
+        "secret"
+      ]
+    }
+  ],
+  "schemas": [
+    {
+      "name": "WebhookEventMessageReceived",
+      "fields": [
+        "type=message.received",
+        "eventId",
+        "data.message.id",
+        "data.message.content",
+        "data.message.senderName",
+        "data.message.fromMe",
+        "data.channel.type=WHATSAPP",
+        "data.channel.conversation.isGroup"
+      ]
+    }
+  ]
+}
